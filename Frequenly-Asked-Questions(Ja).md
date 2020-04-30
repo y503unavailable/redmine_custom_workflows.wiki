@@ -2,9 +2,14 @@ copied from https://github.com/anteo/redmine_custom_workflows/wiki/Frequenly-Ask
 
 I receive many questions about how to access and manipulate the issue data, so I created standalone page, when I will answer to these questions.
 
+チケットのデータのアクセスと操作する方法について、多くの質問を受け取ったので、これらの回答用の専用ページを作成しました。
+
 ## How I can access and manipulate issue properties?
+## Issueのプロパティにアクセスして操作するにはどうすればよいですか？
 
 You can directly access next issue properties
+
+Issueの下記のプロパティには、直接アクセスできます。
 
 * `[RW]` *tracker_id*
 * `[RW]` *tracker* -- Tracker object
@@ -34,25 +39,44 @@ You can directly access next issue properties
 * `[RW]` *parent_issue_id*
 * `[RW]` *is_private*
 
-To access the property, use its name. To manipulate the property, use its name preceded by "self." and followed by "=". For example:
+To access the property, use its name. To manipulate the property, use its name preceded by "self." and followed by "=". 
+
+プロパティにアクセスするには、その名前を使用します。
+
+プロパティを操作するには、「self.」を先に付け、「=」を続けます。
+
+For example:
 
     self.due_date = start_date.present? ? start_date+1.month : nil
 
 Note that direct attributes assigning may cause security problems, if your script changes properties that should not be changed by the current user.
 For mass-assign issue attributes with security check, you can use `safe_attributes=(attrs)` method:
 
+現在のユーザーが変更してはならないプロパティをスクリプトで変更した場合、
+プロパティへの直接アクセスによりセキュリティ上の問題が発生する可能性があることに注意してください。
+
+セキュリティ上のチェックを行った上で、Issueのプロパティを一括設定するには、
+safe_attributes =（attrs）メソッドを使用できます。
+
     self.safe_attributes = {:status_id => 3, :subject => "..."}
 
 ## How to know whether the issue property has been changed and what was its old value?
+## Issueのプロパティの変更有無、変更前の値を取得する方法
 
 > You can do this only in the before_save script, because after the issue was saved, it does not contain any changed properties anymore.
 
+> この処理は before_save script内のみで実行できます。issueの保存後は、変更前のプロパティを既に保持していませんから。
+
 Most of the properties listed above (except object properties) has following forms:
+
+上記プロパティの殆ど（object properties以外）は、下記formを持ちます。
 
 * *tracker_id_changed?* -- Returns true if tracker is changed
 * *tracker_id_was* -- Returns the old value of tracker_id
 
 Also you can use:
+
+下記も利用できます:
 
 * *changed?* -- To know whether the issue has been changed
 * *changes* -- Returns array of all properties has been changed (containing the old and the new value)
@@ -67,7 +91,10 @@ Example:
 
 (new issue is changed because Redmine initializes a priority and a status with default values)
 
+(issue新規作成時には、changedがtrueを返します。Redmineがプロパティと優先度に初期値を設定するから。)
+
 ## How can I access and manipulate custom fields?
+## カスタムフィールドへのアクセスと操作する方法
 
 Here are some methods you can use for accessing and manipulating custom fields:
 * *custom_field_value(custom_field_id)* -- Returns a single custom value
