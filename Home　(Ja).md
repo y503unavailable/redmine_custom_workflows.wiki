@@ -8,7 +8,7 @@ With it you can customize workflow by defining your own rules for issue processi
 
 独自のルールを定義することで、workflowをカスタマイズできます。
 
-**このPluginの説明中のworkflow は、Redmineのワークフロー機能ではなく、本Pluginのカスタマイズ機能を指している様です。**
+**このPluginの説明における `workflow` は、Redmineのワークフロー機能ではなく、本Plugin内でカスタマイズを記述するコードを指しています。**
 
 Examples:
 
