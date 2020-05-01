@@ -6,7 +6,9 @@ With it you can customize workflow by defining your own rules for issue processi
 
 このプラグインは、Ruby言語に精通しているユーザーに優れた機能を提供します。
 
-独自のルールを定義することで、ワークフローをカスタマイズできます。
+独自のルールを定義することで、workflowをカスタマイズできます。
+
+**このPluginの説明中のworkflow は、Redmineのワークフロー機能ではなく、本Pluginのカスタマイズ機能を指している様です。**
 
 Examples:
 
@@ -27,8 +29,8 @@ Examples:
 
 Read [F.A.Q](https://github.com/anteo/redmine_custom_workflows/wiki/Frequenly-Asked-Questions) for further investigation.
 
-Read [F.A.Q](https://github.com/y503unavailable/redmine_custom_workflows/wiki/Frequenly-Asked-Questions(Ja)) for further investigation.
+Read [F.A.Q(Ja)](https://github.com/y503unavailable/redmine_custom_workflows/wiki/Frequenly-Asked-Questions(Ja)) for further investigation.
 
-Check also [Example workflows](https://github.com/y503unavailable/redmine_custom_workflows/wiki/Frequenly-Asked-Questions(Ja)).
+Check also [Example workflows](https://github.com/anteo/redmine_custom_workflows/wiki/Frequenly-Asked-Questions).
 
-こちらも参照 [Example workflows](https://github.com/y503unavailable/redmine_custom_workflows/wiki/Example-Workflows).
+こちらも参照 [Example workflows(Ja)](https://github.com/y503unavailable/redmine_custom_workflows/wiki/Example-Workflows(Ja)).
