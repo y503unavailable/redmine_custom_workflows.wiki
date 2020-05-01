@@ -97,6 +97,9 @@ Example:
 ## カスタムフィールドへのアクセスと操作する方法
 
 Here are some methods you can use for accessing and manipulating custom fields:
+
+カスタムフィールドにアクセスし操作するメソッドが幾つかあります。
+
 * *custom_field_value(custom_field_id)* -- Returns a single custom value
 * *custom_field_values* -- Returns an array of CustomFieldValue objects. CustomFieldValue is a simple object that stores *custom_field* property and plain *value* property.
 * *custom_field_values=(values)* -- Sets the values of the object's custom fields, values is a hash like `{'1' => 'foo', '2' => 'bar', custom_field_id => value}`
@@ -104,16 +107,25 @@ Here are some methods you can use for accessing and manipulating custom fields:
 * *custom_value_for(custom_field_id)* -- Returns a CustomValue object for the specified custom field
 
 ## How to know whether the issue custom field has been changed and what was its old value?
+## issueのカスタムフィールドについて、変更有無の確認と、変更前の値を取得する方法
 
 > You can do this only in the before_save script.
+> before_save script内でのみ実行可能
 
 You can call *custom_field_value(custom_field_id)* method to get a value that has not been yet saved. Against you can call *custom_value_for(custom_field_id).try(&:value)* to get an old custom field value. So compare both values to know whether custom field has been changed.
+
+未保存のデータは、custom_field_value(custom_field_id) メソッド により取得できます。
+
+変更前のカスタムフィールドのデータは、custom_value_for(custom_field_id).try(&:value) により取得できます。
+
+したがって、この両方の値を比較することで、カスタムフィールドの変更有無を確認できます。
 
     if custom_field_value(23) != custom_value_for(23).try(&:value)
        ...
     end
 
 ## How can I check whether current user has a role in project associated with workflow:
+## 実行中ユーザがプロジェクトのワークフロー上のロールを割り当てられているか確認する方法
 
     role_ids = User.current.membership(project).try(:role_ids) || []
     if role_ids.include? 3
@@ -122,13 +134,19 @@ You can call *custom_field_value(custom_field_id)* method to get a value that ha
 
 You can replace `User.current.membership(project)` with `User.current.membership(<project_id>)` where `<project_id>` is desired project's id instead of the current project.
 
+現在指定しているプロジェクトではなく、`<project_id>`で指定したプロジェクトを対象とする場合、下記箇所を変更して下さい。`
+
+`User.current.membership(project)` → `User.current.membership(<project_id>)`
+
 ## How can I check whether current user is a member of a group?
+## 実行中ユーザがグループのメンバーか確認する方法
 
     if Group.find(3).users.include? User.current
         ...
     end
 
 ## What else methods of the Issue object I can use?
+## 他に使用できるIssueオブジェクトのメソッドは？
 
 Here are some methods you can use:
 * *visible?(usr=nil)* -- Returns true if usr or current user is allowed to view the issue
@@ -153,6 +171,7 @@ Here are some methods you can use:
 * *duplicates* -- Returns an array of issues that duplicate this one
 
 ## How can I experiment with the issue interactively?
+## issueを対話的に評価する方法
 
 You can use Rails Console. Go to the Redmine directory and run:
 
@@ -176,6 +195,8 @@ for Redmine < 2.0.0. It's ready to do some Ruby magic:
     done_ratio: 0, estimated_hours: nil, parent_id: nil, root_id: nil, lft: nil, rgt: nil, is_private: false>
 
 ## Why I get error "Workflow script executable after saving the issue contains error: Validation failed" when trying to save the workflow.
+## workflowの保存操作時に下記エラーが発生する理由
+## "Workflow script executable after saving the issue contains error: Validation failed"
 
 The plugin creates a new issue (without parameters) and pass it to both scripts while validating. Thus it can validate a syntax of the code. 
 If your script depends on it, for example, you create a issue based on "self" issue, this issue *will be created on the validation and may not be saved due to failing saving some required fields*.
