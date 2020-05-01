@@ -27,8 +27,8 @@ Examples:
 
 Read [F.A.Q](https://github.com/anteo/redmine_custom_workflows/wiki/Frequenly-Asked-Questions) for further investigation.
 
-Read [F.A.Q](https://github.com/y503unavailable/redmine_custom_workflows/wiki/Frequenly-Asked-Questions) for further investigation.
+Read [F.A.Q](https://github.com/y503unavailable/redmine_custom_workflows/wiki/Frequenly-Asked-Questions(Ja)) for further investigation.
 
-Check also [Example workflows](https://github.com/anteo/redmine_custom_workflows/wiki/Example-Workflows).
+Check also [Example workflows](https://github.com/y503unavailable/redmine_custom_workflows/wiki/Frequenly-Asked-Questions(Ja)).
 
 こちらも参照 [Example workflows](https://github.com/y503unavailable/redmine_custom_workflows/wiki/Example-Workflows).
