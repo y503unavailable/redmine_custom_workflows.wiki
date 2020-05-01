@@ -1,8 +1,12 @@
 # Workflows
 
+**この文書の `workflow` は、Redmineのワークフロー機能ではなく、本Plugin内でカスタマイズを記述するコードを指しています。**
+
 ## Error trapping
 
 Here is a basic workflow rule that should be the last enabled one.  It is used to provide a generic message in addition to the specific errors raised by the various workflows.
+
+このエラー処理はworkflowの最後に記載する必要があります。さまざまなworkflowにより発生した特定のエラー処理に加え、一般的なメッセージを提供するために使用します。
 
 ````ruby
 # = before_save = #
@@ -55,6 +59,7 @@ end
 
 
 ## Creating subtask if the issue's status has changed.
+## チケットのステータス変更時、子チケットを作成する。
 
 ````ruby
 # = before_save = #
@@ -73,6 +78,7 @@ end
 ````
 
 ## Prevent closing an issue if it has open descendants
+## 未完了の子チケットがある場合、チケットのクローズを拒否する。
 
 ````ruby
 # = before_save = #
@@ -85,8 +91,15 @@ end
 
 
 ## Stripping 4 byte emojii characters which cause errors when saving
+## 保存時にエラー発生させる4バイト絵文字を取り除く
 
 Using a bitnami stack with a MYSQL db it uses utf-8 by default. But, that cannot handle 4-byte characters, typically emojii which are used in emails, especially in Japan. So this strips those 4 byte characters and replaces them with ? in the description.
+
+bitnamiスタックでMYSQLを使用する場合、デフォルトで文字コードにutf-8が使用されます。
+
+しかし、4バイト文字（特に日本のemalで利用される絵文字）は処理できません。
+
+以下の処理は、説明と注記欄について、それらの4バイト文字を取り除き、？に置き換えます。
 
 ````ruby
 # = before_save = #
