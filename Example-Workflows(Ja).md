@@ -1,6 +1,6 @@
 # Workflows
 
-**この文書の `workflow` は、Redmineのワークフロー機能ではなく、本Plugin内でカスタマイズを記述するコードを指しています。**
+**この文書中の `workflow` は、Redmineのワークフロー機能ではなく、本Plugin内でカスタマイズを記述するコードを指しています。**
 
 ## Error trapping
 
