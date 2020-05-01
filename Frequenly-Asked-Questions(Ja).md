@@ -1,5 +1,7 @@
 copied from https://github.com/anteo/redmine_custom_workflows/wiki/Frequenly-Asked-Questions
 
+**この文書中の `workflow` は、Redmineのワークフロー機能ではなく、本Plugin内でカスタマイズを記述するコードを指しています。**
+
 I receive many questions about how to access and manipulate the issue data, so I created standalone page, when I will answer to these questions.
 
 チケットのデータのアクセスと操作する方法について、多くの質問を受け取ったので、これらの回答用の専用ページを作成しました。
@@ -211,8 +213,11 @@ But if you need to process real new issues, you should consider using:
 Agreed, this is not obvious and leads to some dirty hacks in the script’s code, maybe I will change it somehow in the future.
 
 ## How to send custom email from workflow?
+## カスタムemailを送信する方法
 
 Starting with version 0.1.2 there is ability to send custom emails (plain text/html/templated) straight from workflow.
+
+本PluginのVersion0.1.2以降、カスタムemail(plain text/html/templated) をworkflow上で直接送信可能になりました。
 
 Just call:
 
