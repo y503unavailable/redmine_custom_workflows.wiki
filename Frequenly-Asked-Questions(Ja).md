@@ -146,7 +146,7 @@ You can replace `User.current.membership(project)` with `User.current.membership
     end
 
 ## What else methods of the Issue object I can use?
-## 他に使用できるIssueオブジェクトのメソッドは？
+## Issueオブジェクトで他に使用できるメソッドは？
 
 Here are some methods you can use:
 * *visible?(usr=nil)* -- Returns true if usr or current user is allowed to view the issue
@@ -195,8 +195,7 @@ for Redmine < 2.0.0. It's ready to do some Ruby magic:
     done_ratio: 0, estimated_hours: nil, parent_id: nil, root_id: nil, lft: nil, rgt: nil, is_private: false>
 
 ## Why I get error "Workflow script executable after saving the issue contains error: Validation failed" when trying to save the workflow.
-## workflowの保存操作時に下記エラーが発生する理由
-## "Workflow script executable after saving the issue contains error: Validation failed"
+## workflowの保存操作時に下記エラーが発生する理由 "Workflow script executable after saving the issue contains error: Validation failed"
 
 The plugin creates a new issue (without parameters) and pass it to both scripts while validating. Thus it can validate a syntax of the code. 
 If your script depends on it, for example, you create a issue based on "self" issue, this issue *will be created on the validation and may not be saved due to failing saving some required fields*.
